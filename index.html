@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffe3ec; --bg2:#ffd0dc; --ink:#7a1f43; --soft:#b04a74;
+  --card:rgba(255,255,255,.72); --btn:#ff5f8f; --btn2:#ff8fb1; --btntext:#fff;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#2a0f1c; --bg2:#431729; --ink:#ffd6e4; --soft:#ff9fbd;
+    --card:rgba(60,20,36,.72); --btn:#ff5f8f; --btn2:#d9487a; --btntext:#fff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#2a0f1c; --bg2:#431729; --ink:#ffd6e4; --soft:#ff9fbd;
+  --card:rgba(60,20,36,.72); --btn:#ff5f8f; --btn2:#d9487a; --btntext:#fff; color-scheme: dark;
+}
+html{height:100%; scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100%; overflow-x:hidden; position:relative;
+  font-family:'Quicksand',system-ui,sans-serif; font-weight:500; color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)); background-attachment:fixed;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  -webkit-tap-highlight-color:transparent;
+}
+#sky{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1}
+.float{
+  position:absolute; bottom:-60px; white-space:nowrap; font-family:'Pacifico',cursive;
+  color:var(--soft); opacity:.0; animation:rise linear forwards; will-change:transform,opacity;
+}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) rotate(-6deg); opacity:0}
+  10%{opacity:.85}
+  50%{transform:translateY(-55vh) translateX(var(--sway)) rotate(6deg)}
+  100%{transform:translateY(-120vh) translateX(0) rotate(-6deg); opacity:0}
+}
+.card{
+  position:relative; z-index:2; width:100%; max-width:440px; text-align:center;
+  background:var(--card); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-radius:36px; padding:28px 22px 24px; box-shadow:0 20px 50px rgba(176,74,116,.25);
+}
+.bear{font-size:92px; line-height:1; display:inline-block; cursor:pointer; user-select:none; animation:bob 2.4s ease-in-out infinite}
+.bear.blush{animation:wiggle .5s ease 2}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes wiggle{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+h1{font-family:'Pacifico',cursive; font-weight:400; font-size:clamp(30px,9vw,44px); margin:10px 0 6px; line-height:1.2}
+.sub{margin:0 0 18px; color:var(--soft); font-size:17px; min-height:26px}
+.name{
+  width:100%; border:2px dashed var(--soft); background:transparent; color:var(--ink);
+  border-radius:18px; padding:10px 14px; font:inherit; text-align:center; margin-bottom:16px;
+}
+.name::placeholder{color:var(--soft); opacity:.7}
+.row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+button{
+  font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:999px; padding:13px 22px;
+  color:var(--btntext); background:linear-gradient(135deg,var(--btn),var(--btn2));
+  box-shadow:0 6px 0 rgba(176,74,116,.35); transition:transform .12s, box-shadow .12s;
+}
+button:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(176,74,116,.35)}
+button:focus-visible,.bear:focus-visible,.st:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+button.alt{background:transparent; color:var(--ink); border:2px solid var(--soft); box-shadow:none}
+.tray{margin-top:20px}
+.tray p{margin:0 0 8px; color:var(--soft); font-size:15px}
+.stickers{display:flex; flex-wrap:wrap; gap:6px; justify-content:center}
+.st{font-size:30px; background:transparent; border:0; box-shadow:none; padding:4px 6px; border-radius:14px; transition:transform .15s}
+.st:hover{transform:scale(1.25) rotate(-8deg)}
+.count{margin-top:14px; font-size:15px; color:var(--soft)}
+.fx{position:fixed; z-index:5; pointer-events:none; user-select:none; will-change:transform,opacity}
+.kiss{font-size:44px; animation:fly 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{
+  0%{transform:translate(0,0) scale(.3) rotate(0); opacity:0}
+  15%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(var(--rot)); opacity:0}
+}
+.stick{font-size:56px; animation:pop 6s ease-out forwards}
+@keyframes pop{
+  0%{transform:scale(0) rotate(-30deg); opacity:0}
+  8%{transform:scale(1.3) rotate(8deg); opacity:1}
+  14%{transform:scale(1) rotate(-4deg)}
+  85%{opacity:1}
+  100%{transform:scale(1) rotate(0) translateY(-30px); opacity:0}
+}
+.mwah{font-family:'Pacifico',cursive; color:var(--btn); font-size:28px; animation:fly 1.2s ease-out forwards}
+.trail{font-size:18px; animation:fade .9s ease-out forwards}
+@keyframes fade{to{transform:translateY(-30px) scale(.4); opacity:0}}
+.letter{
+  position:fixed; inset:0; z-index:10; display:none; align-items:center; justify-content:center;
+  background:rgba(40,10,25,.55); padding:20px;
+}
+.letter.open{display:flex}
+.paper{
+  background:var(--bg1); color:var(--ink); max-width:380px; width:100%; border-radius:28px;
+  padding:26px 22px; text-align:center; max-height:85vh; overflow:auto; line-height:1.6;
+  animation:pop2 .45s cubic-bezier(.3,1.5,.5,1);
+}
+@keyframes pop2{from{transform:scale(.6) rotate(-6deg); opacity:0}}
+.paper h2{font-family:'Pacifico',cursive; font-weight:400; margin:0 0 10px}
+.paper p{margin:0 0 14px}
+@media (prefers-reduced-motion: reduce){
+  .bear,.float{animation-duration:0s}
+  .float{opacity:.5; animation:none; bottom:50%}
+}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+
+<main class="card">
+  <div class="bear" id="bear" tabindex="0" role="button" aria-label="Tap the bunny">🐰</div>
+  <h1 id="title">I love you, Bunny</h1>
+  <p class="sub" id="sub">Tap the bunny, or send me a kiss 💋</p>
+
+  <input class="name" id="name" type="text" maxlength="24" value="Bunny" placeholder="Type her name here 💕" aria-label="Her name">
+
+  <div class="row">
+    <button id="kissBtn">Send a kiss 💋</button>
+    <button id="loveBtn" class="alt">I love you 💖</button>
+    <button id="letterBtn" class="alt">Open my note 💌</button>
+  </div>
+
+  <div class="tray">
+    <p>Tap a sticker to stick it on the page</p>
+    <div class="stickers" id="stickers"></div>
+  </div>
+  <div class="count" id="count">Kisses sent: 0</div>
+</main>
+
+<div class="letter" id="letter" role="dialog" aria-modal="true" aria-label="Love note">
+  <div class="paper">
+    <h2 id="lt">My dear Bunny 💗</h2>
+    <p>You make ordinary days feel like little celebrations. Your smile is my favourite place to be.</p>
+    <p>Thank you for being you, for every laugh, every hug, and every silly moment. I'm so lucky it's you.</p>
+    <p><b>I love you, today and always. 🌹</b></p>
+    <button id="closeBtn">Close with a kiss 😘</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var sky = $('sky'), bear = $('bear'), count = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phrases = [
+    'I love you','Te amo','Je t’aime','Ti amo','Ich liebe dich','Main tumse pyaar karta hoon',
+    'Aishiteru','Saranghae','Wo ai ni','Seni seviyorum','Mahal kita','Eu te amo','Ana behebak'
+  ];
+  var floaters = ['💖','💗','💕','💘','🌸','🌷','✨','🦋'];
+  var sweet = [
+    'Bunny, you\u2019re my favourite person 💞','My heart hops for you, Bunny 🐰💓','Bunny, you\u2019re my forever valentine 🌹','Kisses for my Bunny 😘💋','Come here, I need a hug 🤗','You make my heart go boom 💓',
+    'Sending you a million kisses 💋','You\u2019re cuter than any sticker 🧸','Mine forever 💍'
+  ];
+  var stickerSet = ['🐰','💏','💑','😍','😘','💋','❤️‍🔥','💞','💝','💌','🌹','💐','💍','🥂','🍓','🍫','🕯️','🌙','⭐','🎀','🧸','🦋','🌈','🐝'];
+
+  /* floating "I love you" words + hearts */
+  function floatOne(){
+    var el = document.createElement('div');
+    el.className = 'float';
+    var isWord = Math.random() < .55;
+    el.textContent = isWord ? phrases[Math.floor(Math.random()*phrases.length)] : floaters[Math.floor(Math.random()*floaters.length)];
+    el.style.left = (Math.random()*88 + 2) + 'vw';
+    el.style.fontSize = (isWord ? 16 + Math.random()*14 : 22 + Math.random()*22) + 'px';
+    el.style.setProperty('--sway', (Math.random()*80 - 40) + 'px');
+    var d = 9 + Math.random()*8;
+    el.style.animationDuration = d + 's';
+    sky.appendChild(el);
+    setTimeout(function(){ el.remove(); }, d*1000 + 200);
+  }
+  if(!reduce){
+    for(var i=0;i<8;i++) setTimeout(floatOne, i*350);
+    setInterval(floatOne, 900);
+  } else { for(var j=0;j<6;j++) floatOne(); }
+
+  /* helper to spawn fixed effects */
+  function fx(cls, text, x, y, vars, life){
+    var e = document.createElement('div');
+    e.className = 'fx ' + cls;
+    e.textContent = text;
+    e.style.left = x + 'px'; e.style.top = y + 'px';
+    for(var k in vars) e.style.setProperty(k, vars[k]);
+    document.body.appendChild(e);
+    setTimeout(function(){ e.remove(); }, life || 1600);
+  }
+  function center(el){
+    var r = el.getBoundingClientRect();
+    return {x:r.left + r.width/2, y:r.top + r.height/2};
+  }
+
+  /* kisses */
+  function sendKiss(from){
+    var c = center(from || $('kissBtn'));
+    var n = 9;
+    for(var i=0;i<n;i++){
+      (function(i){
+        setTimeout(function(){
+          var a = (Math.PI*2/n)*i + Math.random()*.5;
+          var dist = 90 + Math.random()*130;
+          fx('kiss', i%3===0 ? '😘' : (i%3===1 ? '💋' : '💗'), c.x-20, c.y-20,
+            {'--dx': Math.cos(a)*dist+'px', '--dy': (Math.sin(a)*dist-60)+'px', '--rot': (Math.random()*80-40)+'deg'});
+        }, i*60);
+      })(i);
+    }
+    fx('mwah', ['mwah!','muah 💕','kiss!','smooch'][Math.floor(Math.random()*4)], c.x-30, c.y-50,
+      {'--dx':'0px','--dy':'-90px','--rot':'-6deg'}, 1300);
+    count++;
+    $('count').textContent = 'Kisses sent: ' + count + (count>=10 ? ' 🥰' : '');
+    blush();
+    $('sub').textContent = sweet[Math.floor(Math.random()*sweet.length)];
+    if(navigator.vibrate){ try{ navigator.vibrate(30); }catch(e){} }
+  }
+  function blush(){
+    bear.classList.remove('blush'); void bear.offsetWidth; bear.classList.add('blush');
+    bear.textContent = '🥰';
+    setTimeout(function(){ bear.textContent = '🐰'; }, 900);
+  }
+
+  /* big I love you burst */
+  function loveBurst(){
+    var w = window.innerWidth, h = window.innerHeight;
+    for(var i=0;i<14;i++){
+      (function(i){
+        setTimeout(function(){
+          var p = phrases[i % phrases.length];
+          fx('mwah', p + ' ❤', Math.random()*(w-140)+10, h*0.3 + Math.random()*h*0.5,
+            {'--dx': (Math.random()*60-30)+'px', '--dy':'-140px', '--rot': (Math.random()*20-10)+'deg'}, 1400);
+        }, i*90);
+      })(i);
+    }
+    blush();
+  }
+
+  /* stickers */
+  var tray = $('stickers');
+  stickerSet.forEach(function(s){
+    var b = document.createElement('button');
+    b.className = 'st'; b.type = 'button'; b.textContent = s; b.setAttribute('aria-label','Sticker '+s);
+    b.addEventListener('click', function(){
+      var w = window.innerWidth, h = window.innerHeight;
+      var x = 20 + Math.random()*(w-100), y = 20 + Math.random()*(h-120);
+      fx('stick', s, x, y, {}, 6200);
+    });
+    tray.appendChild(b);
+  });
+
+  /* personalise */
+  $('name').addEventListener('input', function(e){
+    var v = e.target.value.trim();
+    $('title').textContent = v ? 'I love you, ' + v : 'I love you, Bunny';
+    $('lt').textContent = v ? 'My dear ' + v + ' 💗' : 'My dear Bunny 💗';
+  });
+
+  /* hearts following finger / mouse */
+  var last = 0;
+  function trail(e){
+    var now = Date.now(); if(now - last < 90 || reduce) return; last = now;
+    var t = e.touches ? e.touches[0] : e;
+    fx('trail', ['💗','💕','✨'][Math.floor(Math.random()*3)], t.clientX, t.clientY, {}, 1000);
+  }
+  window.addEventListener('mousemove', trail);
+  window.addEventListener('touchmove', trail, {passive:true});
+
+  /* wire up */
+  $('kissBtn').addEventListener('click', function(){ sendKiss($('kissBtn')); });
+  $('loveBtn').addEventListener('click', loveBurst);
+  bear.addEventListener('click', function(){ sendKiss(bear); });
+  bear.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sendKiss(bear); } });
+  $('letterBtn').addEventListener('click', function(){ $('letter').classList.add('open'); loveBurst(); });
+  $('closeBtn').addEventListener('click', function(){
+    sendKiss($('closeBtn')); $('letter').classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') $('letter').classList.remove('open'); });
+})();
+</script>
+</body>
+</html>
